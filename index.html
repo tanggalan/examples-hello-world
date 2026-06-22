@@ -1,80 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, Deno</title>
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Recursive_Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="https://demo-styles.deno.deno.net/styles.css">
-  <style>
-    img {
-      display: inline-block;
-      vertical-align: middle;
-    }
-  </style>
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indonesian Holiday API | Developer Portal</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --brand: #ff4757;
+            --brand-gradient: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
+            --bg: #050505;
+            --card: #0f0f0f;
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --code-bg: #000000;
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Background Animation */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, #2c1010 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Navbar */
+        nav {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0; z-index: 100;
+        }
+        .logo { font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .logo span { background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Hero Section */
+        header {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .announcement {
+            display: inline-block;
+            padding: 6px 15px;
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.2);
+            border-radius: 100px;
+            color: var(--brand);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -2px; margin-bottom: 20px; line-height: 1; }
+        .hero-desc { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; }
+
+        /* Playground / Terminal */
+        .playground {
+            max-width: 900px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+        }
+        .window {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+        .window-header {
+            background: rgba(255,255,255,0.02);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .dots { display: flex; gap: 8px; margin-right: 20px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: #333; }
+        .address-bar {
+            flex: 1;
+            background: #000;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            color: var(--brand);
+            border: 1px solid var(--border);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .window-body { padding: 30px; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 5px; }
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .tab-btn:hover { background: rgba(255,255,255,0.05); }
+        .tab-btn.active { background: white; color: black; border-color: white; }
+
+        .response-container {
+            background: var(--code-bg);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            min-height: 300px;
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+        .json-key { color: #ff79c6; }
+        .json-val { color: #f1fa8c; }
+        .json-bool { color: #bd93f9; }
+        
+        /* Docs Grid */
+        .docs-section { max-width: 1100px; margin: 0 auto 100px; padding: 0 20px; }
+        .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .doc-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+        .doc-card:hover { border-color: var(--brand); background: rgba(255,255,255,0.04); }
+        .badge-get { color: #50fa7b; font-size: 12px; font-weight: 700; margin-bottom: 10px; display: block; }
+        .doc-card h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .doc-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .footer-links { margin-bottom: 20px; display: flex; justify-content: center; gap: 30px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; }
+        .footer-links a:hover { color: var(--brand); }
+        .copyright { color: #444; font-size: 13px; }
+        .site-link { color: var(--brand); text-decoration: none; font-weight: 700; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            nav { padding: 20px; }
+        }
+    </style>
+</head>
 <body>
-    <main>
-      <section>
-        <a href="https://deno.com/deploy">
-        </a>
-      <h1>
-        <p>
-          Hello, Deno!
-        </p>
-      </h1>
-      <p>
-        This little example is being served by <a href="https://deno.com/">Deno</a>.
-        You can run it locally or in porduction on <a href="https://deno.com/deploy">Deno Deploy</a> or other hosting platforms.
-      </p>
-      <ul>
-        <li>Run it locally with<code>deno task dev</code></li>
-        <li>Deploy it to <a href="https://deno.com/deploy">Deno Deploy</a> via the CLI by running<code>deno deploy</code></li>
-        <li>Run it locally and share it publically by running <code>deno deploy --connected</code></li>
-      </ul>
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="logo"><span>API</span> Hari Libur</div>
+        <div class="nav-links">
+            <a href="https://github.com/radyakaze/api-hari-libur" style="color:white; text-decoration:none; font-size:14px; font-weight:600;">GitHub</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="announcement">Official Indonesian Holiday API</div>
+        <h1>Membangun aplikasi <br><span>tanpa pusing</span> tanggal merah.</h1>
+        <p class="hero-desc">Data Libur Nasional & Cuti Bersama Indonesia tercepat. Tanpa registrasi, tanpa API Key, 100% Gratis.</p>
+    </header>
+
+    <section class="playground">
+        <div class="window">
+            <div class="window-header">
+                <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                <div class="address-bar" id="current-url">https://api.domain.com/api</div>
+            </div>
+            <div class="window-body">
+                <div class="tabs">
+                    <button class="tab-btn active" data-path="/api">Semua Libur (2025)</button>
+                    <button class="tab-btn" data-path="/api?month=8">Agustus</button>
+                    <button class="tab-btn" data-path="/api/today">Hari Ini</button>
+                    <button class="tab-btn" data-path="/api/tomorrow">Besok</button>
+                </div>
+                <div class="response-container" id="json-output">
+                    // Loading data from API...
+                </div>
+            </div>
+        </div>
     </section>
-      <hr>
-    <section>
-      <h2>What's next?</h2>
-      <p>
-        You can clone this example and deploy it to Deno Deploy in just a few clicks
-        <a href="https://app.deno.com/new?clone=https://github.com/denoland/examples&path=hello-world"><img src="https://deno.com/button" alt="Deploy on Deno"/></a>
-      </p>
-      <ul>
-        <li>
-          <a href="https://docs.deno.com/examples">More examples in the Deno Docs</a>
-        </li>
-        <li>
-          <a href="https://deno.com/deploy">Deno Deploy Early Access</a>
-        </li>
-      </ul>
+
+    <section class="docs-section">
+        <div class="docs-grid">
+            <div class="doc-card">
+                <span class="badge-get">GET</span>
+                <h3>Daftar Lengkap</h3>
+                <p>Mengambil seluruh data hari libur di tahun berjalan. Data diupdate otomatis sesuai SKB Pemerintah.</p>
+            </div>
+            <div class="doc-card">
+                <span class="badge-get">GET</span>
+                <h3>Parameter Tahun</h3>
+                <p>Tambahkan query <code style="color:var(--brand)">?year=2024</code> untuk mengakses arsip data tahun-tahun sebelumnya.</p>
+            </div>
+            <div class="doc-card">
+                <span class="badge-get">GET</span>
+                <h3>Pengecekan Boolean</h3>
+                <p>Gunakan endpoint <code style="color:var(--brand)">/today</code> untuk mendapatkan status TRUE/FALSE secara instan.</p>
+            </div>
+        </div>
     </section>
-    </main>
-    <hr>
+
     <footer>
-      <section>
-      <ul class="flex-btwn">
-        <li>
-          <a href="https://deno.com">BlueSky</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Twitter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">YouTube</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Newsletter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Deno</a>
-        </li>
-      </ul>
-      </section>
+        <div class="footer-links">
+            <a href="https://github.com/radyakaze/api-hari-libur">Dokumentasi GitHub</a>
+            <a href="https://github.com/radyakaze/api-hari-libur/issues">Lapor Bug</a>
+        </div>
+        <p class="copyright">
+            Maintained by <a href="https://github.com/radyakaze" class="site-link">Radyakaze</a>. 
+            Supported by <a href="https://tanggalans.id/" class="site-link" target="_blank">Tanggalans.id</a>
+        </p>
     </footer>
+
+    <script>
+        /** 
+         * IMPORTANT: CHANGE THIS URL
+         * Ganti URL di bawah ini dengan URL Deno Deploy kamu yang asli.
+         * Contoh: https://my-holiday-api.deno.dev
+         */
+        const API_BASE = "https://api-hari-libur.deno.dev"; 
+
+        const jsonOutput = document.getElementById('json-output');
+        const currentUrlDisplay = document.getElementById('current-url');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+
+        async function fetchApi(path) {
+            const fullUrl = API_BASE + path;
+            currentUrlDisplay.textContent = fullUrl;
+            jsonOutput.innerHTML = `<span style="color: #666">// Sedang memanggil ${path}...</span>`;
+
+            try {
+                const response = await fetch(fullUrl, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (!response.ok) throw new Error(`Status: ${response.status}`);
+                
+                const data = await response.json();
+                
+                // Pretty print and highlight
+                let jsonStr = JSON.stringify(data, null, 2);
+                jsonStr = jsonStr.replace(/"([^"]+)":/g, '<span class="json-key">"$1"</span>:');
+                jsonStr = jsonStr.replace(/: "([^"]+)"/g, ': <span class="json-val">"$1"</span>');
+                jsonStr = jsonStr.replace(/: (true|false)/g, ': <span class="json-bool">$1</span>');
+                
+                jsonOutput.innerHTML = jsonStr;
+
+            } catch (error) {
+                jsonOutput.innerHTML = `
+<span style="color: #ff5555">// ERROR CONNECTION</span>
+<span style="color: #888">
+Penyebab: ${error.message}
+
+1. Pastikan URL API sudah benar di file index.html (API_BASE).
+2. Pastikan API kamu di Deno sudah mengirimkan header CORS: 
+   <b>"Access-Control-Allow-Origin": "*"</b>
+</span>`;
+            }
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                fetchApi(btn.dataset.path);
+            });
+        });
+
+        // Start with default
+        fetchApi('/api');
+    </script>
 </body>
 </html>
